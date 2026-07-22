@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تایمر داشبورد خودرو - کنکور</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Dashboard Background -->
+        <div class="dashboard">
+            <!-- Header -->
+            <div class="header">
+                <h1>⚙️ داشبورد تایمر کنکور</h1>
+                <button class="theme-toggle" id="themeToggle">🌙 حالت تاریک</button>
+            </div>
+
+            <!-- Main Timer Display (Speedometer Style) -->
+            <div class="timer-section">
+                <div class="speedometer">
+                    <div class="speedometer-background">
+                        <svg viewBox="0 0 200 200" class="gauge">
+                            <!-- Gauge arc -->
+                            <circle cx="100" cy="100" r="80" fill="none" stroke="#ddd" stroke-width="15"/>
+                            <!-- Progress arc -->
+                            <circle cx="100" cy="100" r="80" fill="none" stroke="#ff6b35" stroke-width="15" 
+                                    stroke-dasharray="0 502" class="progress-arc"/>
+                        </svg>
+                        <div class="timer-display">
+                            <div class="time" id="timerDisplay">00:00</div>
+                            <div class="rpm-text">دقیقه</div>
+                        </div>
+                        <div class="speedometer-pointer" id="speedPointer"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="minutes">دقایق:</label>
+                    <input type="number" id="minutes" min="0" max="999" value="25" class="input-field">
+                </div>
+                <div class="input-group">
+                    <label for="seconds">ثانیه:</label>
+                    <input type="number" id="seconds" min="0" max="59" value="0" class="input-field">
+                </div>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="controls">
+                <button class="btn btn-start" id="startBtn">▶️ شروع</button>
+                <button class="btn btn-pause" id="pauseBtn" disabled>⏸️ توقف</button>
+                <button class="btn btn-reset" id="resetBtn">🔄 ریست</button>
+            </div>
+
+            <!-- Counter Section -->
+            <div class="counter-section">
+                <div class="counter-box">
+                    <div class="counter-label">روزهای باقی مانده</div>
+                    <div class="counter-display" id="dayCounter">127</div>
+                    <div class="counter-description">تا کنکور ۱۴۰۴</div>
+                </div>
+                <div class="counter-box">
+                    <div class="counter-label">جلسات تمام شده</div>
+                    <div class="counter-display" id="sessionCounter">0</div>
+                    <div class="counter-description">امروز</div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-section">
+                <div class="stat-item">
+                    <span class="stat-label">کل زمان امروز:</span>
+                    <span class="stat-value" id="totalTime">0:00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">بهترین جلسه:</span>
+                    <span class="stat-value" id="bestSession">-</span>
+                </div>
+            </div>
+
+            <!-- Sound Toggle -->
+            <div class="sound-toggle">
+                <input type="checkbox" id="soundToggle" checked>
+                <label for="soundToggle">🔔 صدای هشدار</label>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
